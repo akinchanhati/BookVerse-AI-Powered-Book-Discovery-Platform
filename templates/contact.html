@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- <h1 class="row justify-content-center mt-4 mb-4">Contact Us</h1> -->
+                <div class="contact-wrapper my-5">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <div class="contact-info h-100">
+                                <h3 class="mb-4">Get in touch</h3>
+                                <p class="mb-4">We'd love to hear from you. Please fill out the form or contact us using
+                                    the information below.</p>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Address</h6>
+                                        <p class="mb-0">123 Business Avenue, Suite 100<br>New York, NY 10001</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Phone</h6>
+                                        <p class="mb-0">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Email</h6>
+                                        <p class="mb-0">contact@company.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-links">
+                                    <h6 class="mb-3">Follow Us</h6>
+                                    <!-- <i class="bi bi-linkedin"></i> -->
+                                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7">
+                            <div class="contact-form">
+                                <h3 class="mb-4">Send us a message</h3>
+                                <form>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">First Name</label>
+                                            <input type="text" class="form-control" placeholder="John">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" placeholder="Doe">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" placeholder="john@example.com">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Subject</label>
+                                        <input type="text" class="form-control" placeholder="How can we help?">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Message</label>
+                                        <textarea class="form-control" rows="5"
+                                            placeholder="Your message here..."></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-submit text-white">Send Message</button>
+                                </form>
+
+                                <!-- <div class="map-container mt-4">
+                                    <img src="/api/placeholder/800/200" alt="Map"
+                                        style="width: 100%; height: 100%; object-fit: cover;">
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock %}

@@ -1,0 +1,307 @@
+<!-- Signup Modal -->
+<!-- <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"></div> -->
+<div class="modal fade" id="signUpModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create an Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="signupForm" method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="first_name" id="first_name"
+                                placeholder="Enter your first name" required>
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="last_name" id="last_name"
+                                placeholder="Enter your last name" required>
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="username" id="username"
+                                placeholder="Enter your Username" required>
+                            <span class="input-group-text">
+                                <!-- <i class="bi bi-person-circle"></i> -->
+                                <!-- <i class="bi bi-person-bounding-box"></i> -->
+                                <i class="bi bi-person-check"></i>
+                                <!-- <i class="bi bi-person-slash"></i> -->
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email address</label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" name="email" id="email"
+                                placeholder="Enter your email" required>
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="password" id="password"
+                                placeholder="Enter your password" required>
+                            <span class="input-group-text password-toggle"">
+                                <i class=" bi bi-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" name="confirm_password" id="confirm_password"
+                                placeholder="Enter your confirm password" required>
+                            <span class="input-group-text password-toggle"">
+                                <i class=" bi bi-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">User Type</label>
+                        <div class="input-group">
+                            <select class="form-control" name="role" id="role" required>
+                                <option value="" disabled selected>Select user type</option>
+                                {% for value, label in roles %}
+                                <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- <div class="form-check">
+                        <div>
+                            <input type="checkbox" class="form-check-input" id="remember">
+                            <label class="form-check-label" for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                    </div> -->
+
+                    <!-- Acknowledge Message -->
+                    <div id="signup_acknowledge" class="my-3 fw-semibold" style="display:none;"></div>
+
+                    <button type="submit" class="btn btn-login text-white" id="signup_btn">Create Account</button>
+                </form>
+
+                <!-- Spinner Overlay -->
+                <div id="spinner-overlay"
+                    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.7); z-index:9999; text-align:center;">
+                    <div class="spinner-border text-primary" role="status"
+                        style="position:relative; top:40%; width: 4rem; height: 4rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="fw-semibold text-dark mt-3">Sending verification email...</p>
+                </div>
+
+                <!-- <div class="divider">
+                        <span>or continue with</span>
+                    </div> -->
+
+                <!-- <div class="social-login">
+                        <button type="button" class="btn btn-social">
+                            <i class="fab fa-google"></i>Google
+                        </button>
+                        <button type="button" class="btn btn-social">
+                            <i class="fab fa-facebook-f"></i>Facebook
+                        </button>
+                    </div> -->
+
+                <div class="register-link">
+                    Already have an account? <a href="javascript:void(0);" class="text-decoration-none"
+                        data-bs-toggle="modal" data-bs-target="#loginModal">Login now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="login_form" method="POST">
+                    {% csrf_token %}
+                    <!-- Use For Redirect back to same url after login -->
+                    <input type="hidden" id="next_url" value="{{ request.path }}">
+                    <div class="mb-3">
+                        <label class="form-label">Email address</label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="login_email" placeholder="name@example.com">
+                            <span class="input-group-text">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="login_password"
+                                placeholder="Enter your password">
+                            <span class="input-group-text password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- <div class="form-check">
+                        <div>
+                            <input type="checkbox" class="form-check-input" id="remember">
+                            <label class="form-check-label" for="remember">Remember me</label>
+                        </div>
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                    </div> -->
+
+                    <!-- Acknowledge Message -->
+                    <div id="login_acknowledge" class="my-3 fw-semibold" style="display:none;"></div>
+
+                    <button type="submit" class="btn btn-login text-white" id="login_btn">Sign In</button>
+                </form>
+
+                <!-- <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="btn btn-social">
+                            <i class="fab fa-google"></i>Google
+                        </button>
+                        <button type="button" class="btn btn-social">
+                            <i class="fab fa-facebook-f"></i>Facebook
+                        </button>
+                    </div> -->
+
+                <div class="register-link">
+                    Don't have an account? <a href="javascript:void(0);" class="text-decoration-none"
+                        data-bs-toggle="modal" data-bs-target="#signUpModal">Register now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Toggle between modal-1 and model-2 -->
+<!-- <a class="btn btn-primary" data-bs-toggle="modal" href="#exampleModalToggle" role="button">Open first modal</a> -->
+<div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+    tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalToggleLabel">Modal 1</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Show a second modal and hide this one with the button below.
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal"
+                    data-bs-dismiss="modal">Open second modal</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2"
+    tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalToggleLabel2">Modal 2</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Hide this modal and show the first with the button below.
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal"
+                    data-bs-dismiss="modal">Back to first</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Detail Produk A -->
+<div class="modal fade" id="detailProdukA" tabindex="-1" aria-labelledby="detailProdukALabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailProdukALabel">Detail Produk A</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                Produk A adalah produk unggulan dengan kualitas terbaik, cocok untuk kebutuhan sehari-hari Anda.
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-success">Beli Sekarang</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Detail Produk B -->
+<div class="modal fade" id="detailProdukB" tabindex="-1" aria-labelledby="detailProdukBLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailProdukBLabel">Detail Produk B</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                Produk B hadir dengan desain modern dan harga terjangkau, memberikan nilai lebih bagi Anda.
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-success">Beli Sekarang</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Detail Produk C -->
+<div class="modal fade" id="detailProdukC" tabindex="-1" aria-labelledby="detailProdukCLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailProdukCLabel">Detail Produk C</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                Produk C menawarkan fitur premium dengan kualitas tinggi yang mendukung aktivitas profesional Anda.
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-success">Beli Sekarang</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>

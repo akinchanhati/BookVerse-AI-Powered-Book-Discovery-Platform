@@ -1,0 +1,92 @@
+<!-- Navbar 4: Modern Dark -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-modern">
+  <!-- <nav class="navbar navbar-expand-lg navbar-dark navbar-modern fixed-top"> -->
+  <div class="container">
+    <a class="navbar-brand logo" href="{% url 'home' %}">
+      <!-- <i class="bi bi-stars text-primary"></i> -->
+      <i class="fas fa-code text-primary"></i>
+      BookVerse
+      <!-- <i class="bi bi-stars text-primary"></i> -->
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav4">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav4">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+            href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'filter' %}active{% endif %}"
+            href="{% url 'filter' %}">Filter</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+            href="{% url 'about' %}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+            href="{% url 'contact' %}">Contact</a>
+        </li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="bi bi-person-circle"></i> Account
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <!-- <li class="px-3 py-1">{{ user.username }}</li> -->
+            <li class="text-capitalize px-3 py-1">{{ user.first_name }} {{ user.last_name }}</li>
+            <li><a class="dropdown-item" href="#">My Profile</a></li>
+            <li><a class="dropdown-item" href="#">Change Password</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="{% url 'accounts:logoutUser' %}?next={{ request.path }}">Logout</a></li>
+          </ul>
+        </li>
+
+        <!-- <li class="nav-item">
+          <p class="text-capitalize text-light cent mx-3">Welcome {{ user.first_name }}</p>
+        </li> -->
+
+        <!-- <li class="nav-item">
+          <a class="btn btn-outline-danger ms-2" href="{% url 'accounts:logoutUser' %}?next={{ request.path }}">Logout</a>
+        </li> -->
+
+        {% else %}
+        <li class="nav-item">
+          <a class="btn btn-outline-primary ms-2" data-bs-toggle="modal" data-bs-target="#loginModal"
+            href="javascript:void(0);">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-outline-primary ms-2" data-bs-toggle="modal" data-bs-target="#signUpModal"
+            href="javascript:void(0);">Sign Up</a>
+        </li>
+        {% endif %}
+
+        <!-- Social Link -->
+        <li class="nav-item ms-4">
+          <a class="nav-link" href="https://github.com/akinchanhati" target="_blank">
+            <i class="bi bi-github"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://www.linkedin.com/in/akinchanhati/" target="_blank">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="www.youtube.com/@CodeWithAkinchan" target="_blank">
+            <i class="bi bi-youtube"></i>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% load static %}
+
+<div class="col-lg-6 mx-auto my-5 shadow p-5 border border-5 rounded-4">
+    <div class="book-detail-container">
+        <!-- Back button on Top -->
+        <!-- <a href="javascript:history.back()" class="btn btn-outline-secondary mb-3">
+            &larr; Back
+        </a> -->
+
+        <!-- Book Image -->
+        <div class="image-wrapper mb-3">
+            <img src="{{ book.cover_image }}" class="product-image" alt="{{ book.title }}"
+                onerror="this.onerror=null; this.src='{% static 'assets/img/no_image_1.png' %}';">
+        </div>
+
+        <!-- Book Details -->
+        <h2 class="text-decoration-underline">{{ book.title }}</h2>
+        <hr>
+        <h4>Book Info</h4>
+        <p><strong>Description: </strong> {{ book.description }}</p>
+        <p><strong>Category: </strong> {{ book.category.name }}</p>
+        <p><strong>Genres: </strong>
+            <!-- Option 1: This only works if __str__ returns name in Genre models.py -->
+            {{ book.genres.all|join:", " }}
+            <!-- Option 2: Manual loop (more control) -->
+            <!-- {% for genre in book.genres.all %}
+                {{ genre.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                No genres available
+            {% endfor %} -->
+        </p>
+        <p><strong>Price: </strong> ₹{{ book.price }}</p>
+        <p><strong>Pages: </strong> {{ book.pages }}</p>
+        <p><strong>Published Year: </strong> {{ book.published_year }}</p>
+
+        {% if book.source_link %}
+        <p><strong>Source Link: </strong>
+            <a href="{{ book.source_link }}" target="_blank">Visit Source</a>
+        </p>
+        {% endif %}
+
+        {% if book.book_link %}
+        <p><strong>Book Link: </strong>
+            <a href="{{ book.book_link }}" target="_blank">Visit Book</a>
+        </p>
+        {% endif %}
+
+        <hr>
+        <h4>Author Details</h4>
+        <p><strong>Name:</strong> {{ book.author.name }}</p>
+        <p><strong>DOB:</strong> {{ book.author.dob }}</p>
+        <p><strong>Nationality:</strong> {{ book.author.nationality }}</p>
+        <p><strong>Bio:</strong> {{ book.author.bio }}</p>
+
+        <div class="mt-auto d-flex justify-content-center">
+            <!-- Returns user to exact previous page (Not work with Ajax) -->
+            <!-- <a href="{{ request.GET.next|default:'/' }}" class="btn btn-outline-dark rounded-pill">
+                ← Back
+            </a> -->
+
+            <!-- Use JavaScript (go to previous page) -->
+            <button onclick="history.back()" class="btn btn-outline-dark rounded-pill">
+                ← Back
+            </button>
+            <!-- <a href="{% url 'book_detail' book.id %}" class="btn btn-secondary">Back</a> -->
+        </div>
+    </div>
+</div>
+
+{% endblock %}

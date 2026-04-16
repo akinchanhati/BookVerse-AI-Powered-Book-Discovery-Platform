@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-3" id="filter_book_page">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <!-- Search Bar-->
+            <form method="POST" id="filter_search_form">
+                {% csrf_token %}
+                <div class="search-bar mb-3" style="box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search books..." id="filter_search_element"
+                            aria-label="Search" aria-describedby="search-addon">
+                        <button class="btn btn-outline-secondary" id="filter_search_button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-0" id="filter_search_acknowledge"></div>
+            </form>
+
+            <!-- Filters Card -->
+            <div class="card filter-card p-3 shadow-sm">
+                <form method="POST" id="filter_form">
+                    {% csrf_token %}
+                    <h5 class="mb-3">Filters</h5>
+
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="category">
+                            <option value="">Select Category</option>
+                            {% for category in categories %}
+                            <option value="{{category.id}}" {% if category.id == selected_category %}selected{% endif %}>
+                                {{category.name}} ({{category.total_books}})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="mb-3">
+                        <label class="form-label">Author</label>
+                        <select class="form-select" id="author">
+                            <option value="">Select Author</option>
+                            {% for author in authors %}
+                            <option value="{{author.id}}" {% if author.id == selected_author %}selected{% endif %}>
+                                {{author.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Genres -->
+                    <div class="mb-3">
+                        <label class="form-label">Genres</label>
+                        <select class="form-select" id="genre">
+                            <option value="">Select Genre</option>
+                            {% for genre in genres %}
+                            <option value="{{genre.id}}" {% if genre.id == selected_genre %}selected{% endif %}>
+                                {{genre.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="mb-3">
+                        <label class="form-label">Sort</label>
+                        <select class="form-select" id="sort_by">
+                            <option value="">Select Sort By</option>
+                            <option value="price_low" title="filter price">Price Low → High</option>
+                            <option value="price_high">Price High → Low</option>
+                            <option value="latest">Latest</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+
+                    <!-- Price -->
+                    <!-- <div class="mb-3">
+                        <label class="form-label">Max Price</label>
+                        <input type="range" class="form-range" min="0" max="1000">
+                    </div> -->
+
+                    <!-- Rating -->
+                    <!-- <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        <select class="form-select">
+                            <option>All</option>
+                            <option>4★ & above</option>
+                            <option>3★ & above</option>
+                        </select>
+                    </div> -->
+
+                    <button class="btn btn-outline-primary w-100" id="filter_button">Apply Filters</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="col-lg-9">
+            <div class="text-center mt-0 mb-3">
+                <!-- <h3 id="heading_text"></h3> -->
+                <h3 id="heading_text">{{heading_text}}</h3>
+                <hr>
+               Cat: {{selected_category}} || Auth: {{selected_author}} || Gen: {{selected_genre}}
+            </div>
+
+            <div class="row g-4" id="filter_result">
+                {% include 'partial/filter_result.html' %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <div class="container mt-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Welcome, <strong>{{ user.first_name }}</strong> ({{ user.role }})</h2>
+                <p class="card-text">You are logged in as <strong>{{ username }}</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

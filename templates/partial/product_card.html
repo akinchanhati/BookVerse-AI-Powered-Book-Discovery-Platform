@@ -1,0 +1,62 @@
+{% load static %}
+<div class="card product-card h-100">
+    <img src="{{book.cover_image}}" class="product-img bottom-border"
+        onerror="this.onerror=null; this.src='{% static 'assets/img/no_image_1.png' %}';" alt="{{book.title}}">
+    <div class="card-body">
+        <h5 class="card-title"><b>{{book.title}}</b></h5>
+        <p class="card-text">
+            <b>Author: </b>{{book.author}}</br>
+            <b>Category: </b>{{book.category}}</br>
+            <b>Genres: </b>{{ book.genres.all|join:", " }}</br>
+            <b>Description: </b>{{ book.description|truncatechars:120 }} </br>
+
+            <span class="d-flex justify-content-between">
+                <b>Price: ₹{{book.price}}</b>
+                {% if book.source_link %}
+                <b>
+                    <a href="{{ book.source_link }}" target="_blank">Source</a>
+                </b>
+                {% endif %}
+
+                {% if book.book_link %}
+                <b>
+                    <a href="{{ book.book_link }}" target="_blank">Book</a>
+                </b>
+                {% endif %}
+            </span>
+        </p>
+
+        <div class="text-center mt-2">
+            <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary">Details</a>
+        </div>
+        {% comment %}
+        <span class="fw-bold text-primary">₹{{book.price}}</span>
+        <div class="mt-auto d-flex justify-content-between">
+            <a href="{% url 'book_detail' book.id %}" class="btn btn-outline-primary">Details</a>
+            <a href="{{book.book_link}}" class="btn btn-success" target="_blank">Book</a>
+            <a href="{{book.source_link}}" class="btn btn-success" target="_blank">Source</a>
+        </div>
+        {% endcomment %}
+    </div>
+</div>
+
+ 
+{% comment %}
+<!-- Product Card HTML -->
+<div class="col-md-6">
+    <div class="card product-card h-100">
+        <img src="https://via.placeholder.com/300x200" class="product-img" alt="">
+        <div class="card-body">
+            <h6 class="fw-bold">Product Name</h6>
+            <p class="text-muted small">Short description of product.</p>
+            <h5 class="text-primary">₹499</h5>
+        </div>
+        <div class="card-footer bg-white border-0">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#detailProdukA">
+                Detail
+            </button>
+            <button class="btn btn-sm btn-primary w-100">View</button>
+        </div>
+    </div>
+</div>
+{% endcomment %}
